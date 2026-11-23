@@ -45,7 +45,9 @@ protocol of its own.
   the 30 mW budget. See
   [research/alternative-wifi-chips.md](research/alternative-wifi-chips.md).
 * Still unmeasured: the C6's connected idle current with the crystal kept
-  on and the UART listening (estimate 3.5–4.5 mA).
+  on and the UART listening (estimate 3.5–4.5 mA). **The user's instruction
+  (2026-11-23) is to assume the ESP32-C6 will fit the budget and carry on
+  with the design**, without waiting for a bench measurement.
 
 ## Proposals so far (not yet approved)
 
