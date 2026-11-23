@@ -33,6 +33,20 @@ protocol of its own.
 * Serial data will probably need to be batched before sending over Wi-Fi.
 * Repository follows esp32-to-433mhz and esp32-to-gps.
 
+## Decisions
+
+* **2026-11-23: ESP32-C6 running Tasmota, with low-power support added to
+  Tasmota.** The user's reason: making Tasmota work in low-power scenarios
+  is a good feature for Tasmota to have in future. So the changes listed in
+  [research/espressif-sleep-and-tasmota.md](research/espressif-sleep-and-tasmota.md)
+  are treated as a feature to build in a form that could be offered
+  upstream, not as a reason to write separate firmware.
+* The Qualcomm QCC730M remains the fallback if a measured C6 does not fit
+  the 30 mW budget. See
+  [research/alternative-wifi-chips.md](research/alternative-wifi-chips.md).
+* Still unmeasured: the C6's connected idle current with the crystal kept
+  on and the UART listening (estimate 3.5–4.5 mA).
+
 ## Proposals so far (not yet approved)
 
 ### Power
@@ -73,8 +87,9 @@ protocol of its own.
 2. Do DTR and RTS sit negative at power-on, and do BIOSes assert them during
    console redirection?
 3. Does 0 V read as idle on the receivers PCs use?
-4. Which chip: ESP32-C2, ESP32-C3, ESP32-C6 or ESP8266?
-5. Can Tasmota enable the low-power modes the budget needs?
+4. ~~Which chip?~~ Decided: ESP32-C6 (see Decisions).
+5. Can Tasmota enable the low-power modes the budget needs? Not as shipped;
+   the work to add them is now part of this project.
 6. Which surface-mount socket accepts DE-9 pins, and what is the exact
    pin and jack-screw geometry?
 7. Storage capacitor size and type.

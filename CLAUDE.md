@@ -23,8 +23,10 @@ layout, script style and conventions unless there is a reason not to.
   the power budget in `docs/`. USB power is an absolute last resort; a
   different Wi-Fi chip and firmware is preferred over it.
 - **9600 baud is the required target; 115200 is a stretch goal.**
-- **Tasmota is preferred.** Use an ESP32-family or ESP8266 chip if the power
-  budget allows. Other chips or firmware need the user's agreement.
+- **ESP32-C6 running Tasmota** (decided 2026-11-23). Tasmota lacks the
+  low-power support the budget needs; adding it is part of this project and
+  should be written so it could be offered upstream. Other chips or firmware
+  need the user's agreement.
 - **No off-the-shelf RS-232 transceiver.** Level shifting uses discrete parts.
 - **Research claims carry their source.** Every number in `docs/research/`
   names the document it came from; anything not verified is marked as such.
