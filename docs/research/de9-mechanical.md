@@ -164,3 +164,82 @@ connector. This is a negative search result, not proof.
 7. TE 1-208778-0 dimensions.
 
 Items 1–4 can be settled with calipers on one target machine.
+
+## Surface-mount contacts (second pass, 2026-11-24)
+
+The user ruled out through-hole sockets (2026-11-24) because they make one
+side of the board unusable. A second desk search looked for contacts that
+are surface-mount only, on the PC-facing side. Same caveats: one pass, not
+double-checked, nothing measured. Stock and prices are from LCSC/JLCPCB on
+2026-11-24.
+
+### Result
+
+* **The only approach found that is surface-mount only is nine
+  spring-loaded (pogo) pins pressing on the pin tips**, with the two jack
+  screws providing the clamping force.
+* No vertical surface-mount receptacle that fits was found. Mill-Max's
+  only surface-mount part for this pin size is horizontal; the 4064 is
+  3.96 mm wide (".156 DIA.",
+  <https://www.mill-max.com/sites/default/files/external/catalog/2020-09/187.pdf>).
+  Preci-Dip, Keystone, TE and Würth catalogues were searched but not read
+  page by page.
+* 2.54 mm socket strips do not work: the pitch error is 0.203 mm per pin,
+  ±0.41 mm at the ends of the five-pin row.
+* The one vertical surface-mount female DE-9 found, Harting
+  09 55 115 6612 741 (JLCPCB C17341138, stock 0, US$7.30), needs two
+  1.8 mm board holes and has captive nuts, so a screw cannot pass through
+  to the PC's standoffs. Mated, the board sits about 13.1 mm from the PC's
+  flange.
+  <https://b2b.harting.com/files/download/PRD/PDF_DS/PDF_DS_09551156612741_EN.pdf>
+
+### Pogo pin candidates
+
+All have a 2.0 mm flat base, 1.5 mm barrel and a 0.9 mm domed plunger.
+
+| Part | LCSC | Stock / price | Free length | Working height (stroke) | Force |
+|---|---|---|---|---|---|
+| YIYUAN YTC1P-4020-01 | C5221284 | about 3260 / US$0.16 | 6.0 mm | 4.6 mm (1.4) | 100 ±20 g |
+| YIYUAN YTC1P-5025-01 | C5221291 | about 3705 / US$0.17 | 7.5 mm | 5.6 mm (1.9) | 100 ±20 g |
+| YIYUAN YTC1P-6030-01 | C5221285 | about 2995 / US$0.17 | 9.0 mm | 7.5 mm (1.5) | 100 ±20 g |
+| BAT Wireless BWCD-L3W2.0H1.0 | C2988082 | 75100 / US$0.077 | 3.0 mm | not stated (1.0 protrusion) | 100 ±15 g |
+
+* YIYUAN datasheet: "Spring force: 100g±20g at normal working height",
+  "Durability: 10,000 cycles(minimum)", "DC 12V; 1.5A Max", "Contact
+  resistance: 100 mohm maximum".
+  <https://datasheet.lcsc.com/datasheet/pdf/463d33d6e2f9c02c90bffbcde6f8fb06.pdf>
+* BAT Wireless datasheet: rated 36 V.
+  <https://datasheet.lcsc.com/datasheet/pdf/be88efae0c4d9a11bb29ede94bb9fa40.pdf>
+* Spacing: a 2.0 mm base on an assumed 2.2 mm pad leaves 0.54 mm in a row
+  and 0.95 mm diagonally. No datasheet gives a recommended pad.
+* Clamp force: nine pins is 7–11 N in total.
+
+### Risks
+
+* **Height tolerance.** The gap a pogo pin must bridge varies with
+  (standoff height − pin tip height). From the figures above that is a
+  1.89 mm spread, which uses the whole stroke of the YTC1P-5025 with no
+  margin (inferred; maximum travel is not on the datasheet). The short
+  BWCD-L3 covers only about 0.6 mm of spread.
+* **Board distance.** The pins with enough stroke put the board 10.8–12.6 mm
+  from the PC's flange, no closer than a standard female DE-9. Only the
+  short pin gets it to about 7.7 mm.
+* **Tip shape.** Stocked parts have domed plungers. Test-fixture practice
+  uses concave tips for connector pins (Peak Test: "Concave - 90 degree
+  concave tip for probing wire-wrap terminals, connector pins",
+  <https://www.peaktest.co.uk/about/product-guides/headstyles>). A dome on
+  a rounded pin tip does not self-centre; estimated to hold by friction up
+  to about 0.25 mm of misalignment and to slip beyond about 0.4 mm
+  (estimate). A concave surface-mount plunger would be a custom order.
+* **Voltage rating.** The YIYUAN parts are rated 12 V; legacy ports reach
+  ±15 V.
+* No published example of pogo pins contacting D-sub pins was found.
+
+### What to measure on real ports
+
+1. Pin tip height and standoff top height on the same port, over several
+   machines. Their difference sets the stroke needed.
+2. How level the nine tips are within one connector, and the tip shape.
+3. Pin position relative to the jack-screw axes.
+4. On sample pogo pins: true travel, side play, and contact resistance on
+   a real pin with 0.3 mm of deliberate misalignment.
