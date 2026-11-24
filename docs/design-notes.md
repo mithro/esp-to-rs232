@@ -49,6 +49,16 @@ protocol of its own.
   (2026-11-23) is to assume the ESP32-C6 will fit the budget and carry on
   with the design**, without waiting for a bench measurement.
 
+* **2026-11-24: floating ground.** The board's ground is the harvester's
+  negative rail, not the PC's ground, as serial mice did. Diode pairs on
+  TXD, DTR, RTS and the PC's ground pin feed one pair of rails and one
+  step-down converter. Sending to the PC while every output pin is negative
+  needs a small charge pump to make a positive voltage; that pump is
+  unproven and needs a bench check. Plugging USB into the same PC shorts
+  the harvester.
+* **2026-11-24: no through-hole pin sockets.** They make one side of the
+  board unusable for parts. The pin contacts must be surface-mount.
+
 ## Proposals so far (not yet approved)
 
 ### Power
