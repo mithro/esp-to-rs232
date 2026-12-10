@@ -243,3 +243,94 @@ All have a 2.0 mm flat base, 1.5 mm barrel and a 0.9 mm domed plunger.
 3. Pin position relative to the jack-screw axes.
 4. On sample pogo pins: true travel, side play, and contact resistance on
    a real pin with 0.3 mm of deliberate misalignment.
+
+## Pogo pin supply survey (third pass, 2026-12-11)
+
+Two web searches, run 2026-12-10 to 2026-12-11: one over LCSC / JLCPCB, one
+over NextPCB / HQ Online and pogo pin makers. Dimensions are in mm and come
+from datasheet drawings unless marked. Stock and prices for LCSC parts come
+from the jlcsearch.tscircuit.com mirror of the JLCPCB parts database, whose
+snapshot date is unknown; treat them as indicative.
+
+### Which pins need a contact
+
+Only five of the nine: 2 (RXD), 3 (TXD), 4 (DTR), 5 (GND), 7 (RTS). Pins 1
+(DCD), 6 (DSR) and 8 (CTS) are optional (flow control, or a DTR loop-back for
+software that waits for them). Pin 9 (RI) is unused. Pins 2 to 5 are still
+four neighbours in one row, so the 2.743 pitch limit on contact width stays.
+
+### Cup, crown or concave tips
+
+A cup tip wider than the 1.0 port pin would centre itself on the pin. None was
+found as a stock surface-mount part.
+
+- LCSC / JLCPCB: about 380 single-pin datasheet drawings opened, out of about
+  620 pogo parts enumerated (LCSC reports 1,763 in the category, which also
+  holds non-pogo pressure contacts). All domed apart from three flat-topped
+  parts. The remainder of the category was not reachable.
+- Mill-Max, Harwin P70, Same Sky CPG, Cnomax catalogues: domed, flat or
+  pointed only on surface-mount spring pins. Mill-Max concave faces are on
+  fixed targets, not plungers.
+- Mouser's contact probe category has a "Head Type" filter (concave, crown)
+  that could not be run; this is the main gap in the search.
+- Made to order: Johoty lists "Dome, Flat, Cup, Crown" for surface-mount pins;
+  samples from 5 pieces, production minimum 500 to 3,000 per model depending
+  on the page, first sample in about 10 days. No price published.
+  <https://www.johotypro.com/product/short-pogo-pins/>,
+  <https://www.johotypro.com/product/pogo-pin-surface-mounting/>
+- Mill-Max custom spring pins: 1,000 piece minimum; a new machined part or
+  spring can carry an NRE charge.
+  <https://www.mill-max.com/engineering-notebooks/custom-capabilities/faqs>
+
+### Flat or wide plungers in stock
+
+| Part | Source | Tip | Plunger | Base | Free / working / limit | Max travel | Rating | Notes |
+|---|---|---|---|---|---|---|---|---|
+| Xinyangze YZR0057-24045-03 | LCSC C7429455 | flat top, R0.30 corners | 1.20 | 2.40 | 4.50 / 3.70 / 3.20 | 1.3 | 12 V, 1 A, 70 g | stock 31; 0.34 between bases at 2.743 pitch |
+| Mill-Max 2900-1-15-20-75-14-11-0 | Digi-Key | flat, chamfered | 1.06 | 1.83 | 4.50 free (5.00, 5.51, 5.99 variants) | 1.4 | voltage not stated | 877 in stock at Digi-Key China |
+| Cnomax CN79315045G | direct | dome | 1.30 | 2.00 | 4.50 free | not stated | 1 A | catalogue table only, no price |
+| Cnomax CN107225068G | direct | dome | 1.50 | 2.50 | 6.80 free | not stated | 1 A | catalogue table only, no price |
+
+Two other flat-topped Xinyangze parts (C54799716, C5157217) have 2.9 to 3.0
+bases and do not fit the pitch.
+
+### Longest-travel domed pins, base 2.0 or less
+
+| Part | Source | Plunger | Base | Free / working / limit | Travel to working / max | Force | Rating |
+|---|---|---|---|---|---|---|---|
+| Xinyangze YZ206015080R-01 | LCSC C54930037 | 1.00 | 2.00 | 8.00 / 6.00 / 5.60 | 2.0 / 2.4 | not read | 12 V |
+| Xinyangze YZ01815090R-01 | LCSC C5157414 | 0.90 | 2.00 | 9.00 / 7.00 / 6.50 | 2.0 / 2.5 | 100 g | 12 V |
+| Xinyangze YZ02515120R-02 | LCSC C54799707 | 0.90 | 2.00 | 12.00 / 10.00 / 9.50 | 2.0 / 2.5 | 120 g | 12 V |
+| Xinyangze YZ01715085R-03 | LCSC C54799705 | 0.90 | 2.00 | 8.50 / 6.80 / 6.30 | 1.7 / 2.2 | 120 g | 12 V |
+| YIYUAN YTC1P-5025-01 | LCSC C5221291 | 0.90 | 2.00 | 7.5 / 5.6 | 1.9 to working | 100 g | 12 V |
+| Mill-Max 0913-0-15-20-77-14-11-0 | Digi-Key | 1.07 | 1.83 | 7.32 free | 1.14 mid / 2.29 max | 60 gf mid | voltage not stated |
+
+The Mill-Max 0913 dimensions were read from a low-resolution catalogue image
+and need checking against the drawing. Xinyangze lists surface-mount pins with
+a 2.0 base at free heights from 2.0 to 13.0; the full list is in the session
+notes, not reproduced here.
+
+### Voltage rating
+
+Xinyangze, YIYUAN, CHIN-BAN, Kinghelm and nearly all Same Sky CPG pins are
+rated 12 V DC. Stated higher: BAT Wireless BWCD series (30 V on the drawing,
+36 V in the spec table of C2988082; L3.5 to L6.5 are LCSC C2826546 to
+C2826552, working heights not stated) and Same Sky CPG-01-SMT-TR (36 V, 1.0
+full stroke). Mill-Max, Harwin and Cnomax publish no voltage in the pages read.
+
+### NextPCB sourcing
+
+NextPCB turnkey assembly sources "via HQ Online and global distributors
+(Digi-Key, Mouser, Element14)"; customer-supplied parts are accepted.
+<https://www.nextpcb.com/pcb-assembly-capabilities>. HQ Online's own search
+returned no usable pogo pins, so for a NextPCB build the pins would be a
+distributor part number (Mill-Max, Harwin, Same Sky) or bought direct and
+consigned. Whether NextPCB machine-places loose pogo pins was not established.
+
+### Not verified
+
+- Live LCSC stock and price for every part above.
+- Roughly two thirds of the LCSC category, and Mouser's head-type filter.
+- Stroke for Cnomax and Johoty pins; tip shape of Johoty's listed parts.
+- Maker sites not reached: Xinyangze (expired certificate), Top-Link, XKB,
+  Preci-dip, Smiths Interconnect, INGUN, Feinmetall.
